@@ -1,0 +1,7 @@
+{
+  "shots": [
+    {"output": "docs/check.svg", "command": ["sh", "-c", "localtime-audit check examples/orders.csv --column placed_at --tz America/New_York 2>&1"], "show": "localtime-audit check examples/orders.csv --column placed_at --tz America/New_York", "expect_exit": 1, "cols": 130},
+    {"output": "docs/resolve.svg", "command": ["sh", "-c", "localtime-audit resolve '2026-03-08 02:30' --tz America/New_York 2>&1; localtime-audit resolve '2026-11-01 01:30' --tz America/New_York --ambiguous second 2>&1; localtime-audit transitions Pacific/Apia 2011 2>&1"], "show": "localtime-audit resolve / transitions", "expect_exit": 0, "cols": 130},
+    {"output": "docs/eval.svg", "command": ["sh", "-c", "cat docs/eval-output.txt"], "show": "python eval/oracle_eval.py 40 ; python eval/transitions_eval.py", "expect_exit": 0, "cols": 130}
+  ]
+}

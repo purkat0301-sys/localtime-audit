@@ -1,0 +1,11 @@
+$ python eval/oracle_eval.py 40
+485 zones present in both zoneinfo and the system's zone files (114 others skipped), 42929 local times (seed 20261129): 34377 ok, 4286 nonexistent, 4266 ambiguous (by this tool)
+  mine == pep495  42929 / 42929
+  mine == glibc   42929 / 42929
+  pep495 == glibc 42929 / 42929
+  all three       42929 / 42929
+  resolve(), first/forward and second/backward, against fold=0/fold=1: 17104 / 17104
+
+$ python eval/transitions_eval.py
+485 zones, 2425 zone-years, 1676 clock changes according to zdump
+  identical lists (instant, offset before, offset after): 2425 / 2425
