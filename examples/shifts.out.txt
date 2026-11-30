@@ -1,0 +1,6 @@
+row 2: 2026-03-29 02:30:00: does not exist in Europe/Berlin; the clocks skip it (forward fix: 2026-03-29 03:30:00)
+row 4: 2026-03-08 02:30:00: does not exist in America/New_York; the clocks skip it (forward fix: 2026-03-08 03:30:00)
+row 5: 2026-04-05 02:30:00: happens twice in Australia/Sydney (offsets +1100 and +1000)
+row 6: 2026-10-25 02:30:00: happens twice in Europe/Berlin (offsets +0200 and +0100)
+row 8: unknown time zone 'Europe/Atlantis'
+7 row(s): 2 ok, 2 nonexistent, 2 ambiguous, 0 skipped (empty or carries an offset), 1 unreadable

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "localtime-audit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Find local timestamps that do not exist (DST gap) or happen twice (DST fold) in a time zone, in CSV files or one at a time, and resolve them with an explicit policy. Checked against zoneinfo and glibc date."
 readme = "README.md"
 license = { file = "LICENSE" }

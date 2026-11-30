@@ -25,5 +25,9 @@ jobs:
         run: |
           if localtime-audit check examples/orders.csv --column placed_at --tz America/New_York > /tmp/orders.out.txt; then echo 'expected exit 1'; exit 1; fi
           diff /tmp/orders.out.txt examples/orders.out.txt
+          if localtime-audit check examples/shifts.csv --column starts_at --tz-column site_tz --tz Europe/Berlin > /tmp/shifts.out.txt; then echo 'expected exit 1'; exit 1; fi
+          diff /tmp/shifts.out.txt examples/shifts.out.txt
+          if localtime-audit check examples/serials.csv --column exported --tz America/New_York --format excel > /tmp/serials.out.txt; then echo 'expected exit 1'; exit 1; fi
+          diff /tmp/serials.out.txt examples/serials.out.txt
           localtime-audit resolve '2026-03-08 02:30' --tz America/New_York | grep -q '03:30:00-04:00'
           if localtime-audit resolve '2026-03-08 02:30' --tz America/New_York --gap error; then echo 'expected exit 1'; exit 1; fi
