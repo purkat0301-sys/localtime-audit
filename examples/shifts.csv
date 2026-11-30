@@ -1,0 +1,8 @@
+shift_id,starts_at,site_tz
+S-1,2026-03-29 02:30:00,Europe/Berlin
+S-2,2026-03-29 02:30:00,Europe/London
+S-3,2026-03-08 02:30:00,America/New_York
+S-4,2026-04-05 02:30:00,Australia/Sydney
+S-5,2026-10-25 02:30:00,
+S-6,2026-06-01 09:00:00,Asia/Almaty
+S-7,2026-06-01 09:00:00,Europe/Atlantis

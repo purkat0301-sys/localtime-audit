@@ -36,6 +36,21 @@ localtime-audit transitions Europe/Berlin 2026
 
 `check` exits 1 if it finds a nonexistent, ambiguous or unreadable value. Timestamps that already carry an offset (`...Z`, `+05:00`) are skipped and counted. `--format` takes a strptime pattern for non-ISO dates.
 
+New in 0.2.0:
+
+- **One zone per row:** `--tz-column site_tz` reads each row's IANA zone from a column; `--tz` is then the fallback for empty cells. An unknown zone makes that row unreadable, not the file.
+- **Several layouts:** repeat `--format` to try more than one. If two of them read a value as different times (`03/04/2026` as day-first and month-first), the value is refused instead of guessed.
+- **Spreadsheet serials:** `--format excel` (1900 system, `46089.5` = 2026-03-08 12:00) and `--format excel-1904`. Serial 60, Excel's nonexistent 1900-02-29, is refused.
+
+```bash
+localtime-audit check shifts.csv --column starts_at --tz-column site_tz --tz Europe/Berlin
+localtime-audit check export.csv --column exported --tz America/New_York --format excel
+```
+
+<div align="center">
+<img src="docs/zones.svg" alt="check with a zone per row: the same 02:30 is missing in Berlin, fine in London, doubled in Sydney" width="900">
+</div>
+
 ```python
 import datetime as dt
 from localtime_audit import zone, classify, resolve
@@ -70,13 +85,15 @@ These are the same readings as Python's `fold=0` and `fold=1`; the policy is exp
 - **485 zones, 42929 local times** (over half placed right at real clock changes): this tool, Python PEP 495 and GNU `date` give the same answer on **all 42929**.
 - **Resolution:** `first/forward` and `second/backward` equal `fold=0` and `fold=1` on all 17104 gaps and folds.
 - **Clock changes:** the list for 2425 zone-years equals `zdump -v` on all 2425.
-- Limits: all judges read the same zone files, so this checks the logic and not the time zone database; 114 zone names were left out of the glibc comparison because this machine has no file for them; real CSV exports were not used. The evals are not run in CI; 28 tests are, on Python 3.10 to 3.13.
+- **Spreadsheet serials:** 20000 random serials, 1900 and 1904 systems, against LibreOffice Calc: no disagreement except 69 values that are an exact whole second, where LibreOffice's floating point shows the second before (EVAL.md section 3).
+- Limits: all judges read the same zone files, so this checks the logic and not the time zone database; 114 zone names were left out of the glibc comparison because this machine has no file for them; real CSV exports were not used. The evals are not run in CI; 55 tests are, on Python 3.10 to 3.13.
 
 ## Limits
 
 - Needs the system time zone database (or `pip install tzdata` on Windows).
 - ISO 8601 local timestamps by default; other layouts need `--format`.
-- One time zone per file. Values with an explicit offset are not checked.
+- Values with an explicit offset are not checked. A zone column must hold IANA names (`Europe/Berlin`), not abbreviations like `CET` or `EST`.
+- Spreadsheet serials are read as plain numbers with a decimal point; a serial written with a decimal comma is refused.
 
 ## Compared with other options
 
